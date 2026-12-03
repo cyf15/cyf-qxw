@@ -24,7 +24,7 @@ public final class GameController implements AutoCloseable {
     public GameController() { this(Path.of(System.getProperty("pvp.dataDir", "data"))); }
     public GameController(Path dataDirectory) {
         this.dataDirectory = dataDirectory.toAbsolutePath().normalize();
-        this.dao = new H2GameDao(this.dataDirectory.resolve("hotseat"));
+        this.dao = new DerbyGameDao(this.dataDirectory.resolve("hotseat-derby"));
     }
     public CardFactory cards() { return factory; }
     public BattleEngine battle() {

@@ -80,11 +80,11 @@ public class GamePersistenceSafetyTest {
     @Test public void historyAndCompleteUnicodeBattleLogSurviveReopening() throws Exception {
         Path database = temporary.getRoot().toPath().resolve("audit-game");
         String log = "P1 使用 Bash\nP2's HP = 0\n" + "事件记录，不应截断。\n".repeat(400);
-        try (H2GameDao dao = new H2GameDao(database)) {
+        try (DerbyGameDao dao = new DerbyGameDao(database)) {
             dao.saveMatch(new MatchRecord(0, "2026-10-10T00:00:00Z", Hero.IRONCLAD, Hero.SILENT, 0, 7), log);
             dao.saveMatch(new MatchRecord(0, "2026-10-10T00:01:00Z", Hero.DEFECT, Hero.IRONCLAD, 2, 13), "Draw");
         }
-        try (H2GameDao dao = new H2GameDao(database)) {
+        try (DerbyGameDao dao = new DerbyGameDao(database)) {
             List<MatchRecord> history = dao.history();
             assertEquals(2, history.size());
             assertEquals(Hero.DEFECT, history.get(0).player1());
@@ -95,7 +95,7 @@ public class GamePersistenceSafetyTest {
             assertEquals(7, history.get(1).turns());
         }
         try (Connection connection = DriverManager.getConnection(
-                "jdbc:h2:file:" + database.toAbsolutePath().toString().replace('\\', '/'), "sa", "");
+                "jdbc:derby:" + database.toAbsolutePath().toString().replace('\\', '/'));
                 Statement statement = connection.createStatement();
                 ResultSet records = statement.executeQuery("SELECT battle_log FROM matches ORDER BY id")) {
             assertTrue(records.next());

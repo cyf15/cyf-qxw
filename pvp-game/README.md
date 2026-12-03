@@ -1,6 +1,6 @@
 # Spire Duel：同机双人卡牌对战
 
-Java 17+、libGDX、H2。两人各选一名角色、各构筑恰好 15 张卡，在同一台电脑交替操作。GUI 和 CUI 使用同一个规则引擎与控制器。
+Java 17+、libGDX、Apache Derby Embedded。两人在同一台电脑交替操作。GUI 和 CUI 使用同一个规则引擎与控制器。
 
 ## 启动
 
@@ -62,7 +62,7 @@ Settings / Options 可设置全屏/窗口、窗口分辨率、垂直同步、音
 
 ## 存档与文件
 
-默认保存在当前目录的 `data/`：H2 数据库包含卡组、玩家资料、比赛记录和日志；`data/logs/last-match.txt` 为最近一局文本日志。可通过 `-Dpvp.dataDir=路径` 指定独立目录。
+默认使用 `data/hotseat-derby/` 保存卡组、玩家资料、比赛记录和日志，无需启动数据库服务。`data/logs/last-match.txt` 为最近一局文本日志。可通过 `-Dpvp.dataDir=路径` 指定独立目录。旧 H2 数据库文件保留在原位，不会自动导入 Derby。已导出的 JSON 卡组可从游戏内重新导入。
 
 CUI 构筑命令 `save 名称`、`load` 操作数据库，`export 路径` 导出 JSON；主菜单 Import deck JSON 导入。非法卡牌、错误职业或非 15 张卡的文件会被拒绝。
 
@@ -71,7 +71,7 @@ CUI 构筑命令 `save 名称`、`load` 操作数据库，`export 路径` 导出
 - `model/`：纯 Java 战斗模型，卡牌父类与攻击/技能/能力子类、CardFactory、状态快照和 Observer。
 - `controller/`：CUI/GUI 共享的游戏操作、卡组验证和完成对局保存。
 - `view/cui/` 与 `view/gui/`：可替换的文本/图形视图。
-- `persistence/`：GameDao 接口与 H2/JDBC 实现。
+- `persistence/`：GameDao 接口与 Derby Embedded/JDBC 实现。
 - `scripts/extract-card-catalog.py`：从本地一代源码及英文文本提取卡名、费用、数值和图片路径。
 
 参考工程：[Li-Binghui/MySlayTheSpire](https://github.com/Li-Binghui/MySlayTheSpire)，提交 `c76684426329d59ec95a472792dacb703e59918c`。复用原卡数据和图片、UI、字体资源；依据原卡行动和状态代码适配双玩家引擎，没有直接运行原单人全局状态。源码对应关系见 [SOURCE_NOTES.md](SOURCE_NOTES.md)。原工程保留在相邻目录。

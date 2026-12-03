@@ -86,7 +86,7 @@ public class GameControllerTest {
         }
     }
     @Test public void legacyDatabaseDeckIsPreservedButCannotStartAMatch() {
-        try (var dao = new lab.pvp.persistence.H2GameDao(data().resolve("hotseat"))) {
+        try (var dao = new lab.pvp.persistence.DerbyGameDao(data().resolve("hotseat-derby"))) {
             dao.saveDeck("Legacy", Hero.IRONCLAD, Collections.nCopies(15, "Strike_R+"));
         }
         try (GameController c = new GameController(data())) {
